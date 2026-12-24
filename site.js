@@ -2,8 +2,9 @@
 // لتعديل إجابات المساعد عدّل القائمة ANSWERS: الكلمات k، ثم الإجابة بالعربية ar والإنجليزية en.
 'use strict';
 
-// رابط التحميل المباشر، وهو نفسه في صفحات html
-const FILE = 'https://drive.usercontent.google.com/download?id=1SvwQCuLGeMnW5v_1LeA4N7qJF2G79gnq&export=download&confirm=t';
+// رابط التحميل المباشر. إذا نشرت ملف exe في Releases على GitHub، يأخذ الموقع أحدثها وحده
+let FILE = 'https://drive.usercontent.google.com/download?id=1SvwQCuLGeMnW5v_1LeA4N7qJF2G79gnq&export=download&confirm=t';
+const RELEASE = 'https://api.github.com/repos/engah2/BakrRemote-website/releases/latest';
 const PRICE = { month: 5, year: 49 };
 
 const PHONE = '967735962962';
@@ -49,7 +50,7 @@ const ANSWERS = [
     en: 'Check that both computers are online and have the latest version. If the problem stays, send us a screenshot on WhatsApp.', wa: true, go: 'help.html#fixes' },
   { id: 'contact', k: ['تواصل', 'واتس', 'هاتف الشركه', 'رقمكم', 'ايميل', 'بريد', 'موظف', 'شخص حقيقي', 'اكلم', 'contact', 'whatsapp', 'email', 'human', 'phone number', 'talk to'],
     ar: 'يمكنك مراسلتنا على واتساب أو الاتصال بالرقم ‎+967 735 962 962‎، أو الكتابة إلى Engabobakrh@gmail.com.',
-    en: 'Message us on WhatsApp, call +967 735 962 962 or write to Engabobakrh@gmail.com.', wa: true, go: 'help.html#contact' },
+    en: 'Message us on WhatsApp, call +967 735 962 962 or write to Engabobakrh@gmail.com.', wa: true, go: 'contact.html' },
   { id: 'who', k: ['من انت', 'من انتم', 'الشركه', 'المطور', 'بكر', 'ذكاء', 'who are you', 'company', 'developer', 'bakr digital', 'robot', 'are you ai'],
     ar: 'أنا مساعد آلي بإجابات جاهزة عن BakrRemote، وهو برنامج من بكر الحلول الرقمية. لأي سؤال خاص راسلنا على واتساب.',
     en: 'I am an automatic assistant with prepared answers about BakrRemote, a program by Bakr Digital Solutions. For anything special, message us on WhatsApp.', wa: true },
@@ -245,17 +246,6 @@ function tabs(el, k) {
   });
 }
 
-// مميزات الصفحة الرئيسية: اختيار ميزة يعرض صورتها
-function tour(el) {
-  const items = all('li', el).filter(x => x.parentElement === el);
-  items.forEach(li => li.addEventListener('click', e => {
-    if (e.target.closest('.art') || li.classList.contains('on')) return;
-    items.forEach(x => { const on = x === li; x.classList.toggle('on', on); x.querySelector('button').setAttribute('aria-expanded', on); });
-    const y = li.getBoundingClientRect().top;
-    if (y < 80) scrollBy({ top: y - 96, behavior: 'instant' });
-  }));
-}
-
 function files(el) {
   const go = () => {
     el.classList.remove('sent'); el.querySelector('.prog').classList.remove('fin'); void el.offsetWidth;
@@ -324,12 +314,21 @@ function openHash() {
 function start() {
   $('.burger').addEventListener('click', () => menu(!$('.head').classList.contains('open')));
   all('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
-  all('.scene').forEach(scene); all('[data-tabs]').forEach(tabs); all('[data-files]').forEach(files); all('[data-tour]').forEach(tour); all('[data-ask]').forEach(ask);
+  all('.scene').forEach(scene); all('[data-tabs]').forEach(tabs); all('[data-files]').forEach(files); all('[data-ask]').forEach(ask);
   if ($('[data-calc]')) calc($('[data-calc]'));
   if ($('#find')) help($('#find'));
   if ($('#ask')) contact($('#ask'));
   openHash();
   if (!('IntersectionObserver' in window)) return;
+  // القسم الحالي في شريط المميزات
+  const jump = all('.jump a');
+  if (jump.length) {
+    const spy = new IntersectionObserver(l => l.forEach(x => {
+      if (!x.isIntersecting) return jump.forEach(a => a.hash === '#' + x.target.id && a.classList.remove('now'));
+      jump.forEach(a => { const on = a.hash === '#' + x.target.id; a.classList.toggle('now', on); if (on) { const r = a.parentElement; r.scrollTo({ left: a.offsetLeft - r.offsetLeft - r.clientWidth / 2 + a.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } });
+    }), { rootMargin: '-35% 0px -60%' });
+    all('.jumped').forEach(s => spy.observe(s));
+  }
   if (calm) return;
   // ظهور هادئ لما تحت الشاشة. يبقى المحتوى ظاهرًا إن لم يعمل السكربت
   const seen = new IntersectionObserver(l => l.forEach(x => {
@@ -337,11 +336,29 @@ function start() {
     seen.unobserve(x.target); x.target.classList.remove('wait-in'); x.target.classList.add('come', 'play');
     x.target.addEventListener('animationend', e => { if (e.target === x.target) x.target.classList.remove('come'); });
   }), { rootMargin: '0px 0px -8%' });
-  all('.top2,.tour,.shots li,.cards4 li,.who4 li,.why li,.price3,.plan,.feat>*,.case>*,.more8 li,.next li,.locks li,.rel,.cta').forEach(el => {
+  all('.top2,.tile,.shots li,.extra li,.cards4 li,.steps li,.why li,.plan,.feat>*,.case>*,.tunnel,.locks li,.rel').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return el.classList.add('play');
     el.style.setProperty('--d', `${[...el.parentElement.children].indexOf(el) % 3 * .09}s`);
     el.classList.add('wait-in'); seen.observe(el);
   });
+}
+
+// يأخذ رقم الإصدار ورابط الملف من آخر Release على GitHub، إن وُجد
+async function latest() {
+  let r = null;
+  try {
+    r = JSON.parse(sessionStorage.getItem('release'));
+    if (!r || Date.now() - r.at > 6e5) {
+      const d = await (await fetch(RELEASE)).json(), f = (d.assets || []).find(x => /\.exe$/i.test(x.name));
+      r = { at: Date.now(), url: f?.browser_download_url, size: f && Math.round(f.size / 1048576), ver: (f?.name.match(/\d+(\.\d+)+/) || d.tag_name?.match(/\d+(\.\d+)+/) || [])[0] };
+      sessionStorage.setItem('release', JSON.stringify(r));
+    }
+  } catch { return; }
+  if (!r?.url?.startsWith('https://github.com/')) return;
+  FILE = r.url;
+  all('[data-dl]').forEach(a => a.href = r.url);
+  if (r.ver) all('[data-ver]').forEach(x => x.textContent = r.ver);
+  all('[data-size]').forEach(x => x.textContent = r.size);
 }
 
 // إذا رُفعت نسخة أحدث من الصفحة والمتصفح يعرض نسخة محفوظة، يعيد تحميلها مرة واحدة
@@ -358,4 +375,4 @@ async function fresh() {
 
 addEventListener('scroll', () => $('.head').classList.toggle('up', scrollY > 8), { passive: true });
 addEventListener('hashchange', openHash);
-start(); fresh();
+start(); latest(); fresh();
