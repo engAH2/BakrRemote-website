@@ -1,6 +1,11 @@
-// BakrRemote: الحركات والمساعد.
+// BakrRemote: المساعد والقائمة والحركات.
 // لتعديل إجابات المساعد عدّل القائمة ANSWERS: الكلمات k، ثم الإجابة بالعربية ar والإنجليزية en.
 'use strict';
+
+// رابط التحميل المباشر. إذا نشرت ملف exe في Releases على GitHub، يأخذ الموقع أحدثها وحده
+let FILE = 'https://drive.usercontent.google.com/download?id=1SvwQCuLGeMnW5v_1LeA4N7qJF2G79gnq&export=download&confirm=t';
+const RELEASE = 'https://api.github.com/repos/engah2/BakrRemote-website/releases/latest';
+const PRICE = { month: 5, year: 49 };
 
 const PHONE = '967735962962';
 
@@ -10,61 +15,61 @@ const ANSWERS = [
     en: 'Hello. Ask me about the download, prices, connecting or security.' },
   { id: 'thanks', k: ['شكر', 'تسلم', 'يعطيك العافيه', 'thank', 'thx'],
     ar: 'على الرحب والسعة. هل لديك سؤال آخر؟', en: 'You are welcome. Anything else?' },
-  { id: 'warning', k: ['تحذير', 'فيروس', 'موقع رقميا', 'توقيع', 'smartscreen', 'يمنع', 'محظور', 'warning', 'virus', 'signed', 'blocked'],
-    ar: 'يعرض ويندوز تحذيرًا لأن البرنامج غير موقّع رقميًا بعد. إذا حمّلته من هذا الموقع، فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال». لا تشغّل ملفًا حصلت عليه من مكان آخر.',
-    en: 'Windows warns because the program is not digitally signed yet. If you downloaded it from this site, choose "More info", then "Run anyway". Don\'t run a file that you got elsewhere.' },
+  { id: 'warning', k: ['تحذير', 'فيروس', 'موقع رقميا', 'توقيع', 'smartscreen', 'smart app', 'سمارت', 'الذكي', 'يمنع', 'محظور', 'warning', 'virus', 'signed', 'blocked'],
+    ar: 'يسأل ويندوز عن البرامج التي لم توقَّع رقميًا بعد. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال». وإذا ظهر اسم Smart App Control، فاتبع الصور. استخدم الملف الذي حمّلته من هذا الموقع فقط.',
+    en: 'Windows asks about programs that are not digitally signed yet. Click "More info", then "Run anyway". If you see the name Smart App Control, follow the pictures. Use only the file from this site.', go: 'download.html#install' },
   { id: 'download', k: ['تحميل', 'حمل', 'تنزيل', 'نزل', 'تثبيت', 'ثبت', 'اثبت', 'احمل', 'رابط', 'نسخه', 'download', 'install', 'setup', 'get it'],
     ar: 'حمّل البرنامج من الزر التالي، ثم ثبّته على الجهازين. يحتاج إلى ويندوز 10 أو 11 بنظام 64 بت.',
     en: 'Use the button below, then install it on both computers. It needs 64-bit Windows 10 or 11.', get: true },
   { id: 'price', k: ['سعر', 'اسعار', 'بكم', 'كم ثمن', 'كم يكلف', 'كم قيمه', 'تكلف', 'اشتراك', 'اشترك', 'شراء', 'اشتري', 'عرض سعر', 'لماذا اشترك', 'دفع', 'ادفع', 'مجاني', 'مجانا', 'فلوس', 'خصم', 'price', 'cost', 'pay', 'buy', 'free', 'subscri', 'how much'],
-    ar: 'الاتصال بأربعة أجهزة مختلفة مجاني. مع الاشتراك تتصل بأي عدد من الأجهزة، وعملاؤك لا يدفعون شيئًا. السعر حسب المدة وعدد أجهزتك التي تتصل منها. راسلنا على واتساب لتعرف السعر.',
-    en: 'Connecting to 4 different computers is free. With a subscription you connect to as many as you like, and your customers pay nothing. The price depends on the duration and on how many of your own computers you connect from. Message us on WhatsApp for a price.', wa: true },
+    ar: 'الاتصال بأربعة أجهزة مختلفة مجاني. مع الاشتراك تتصل بأي عدد من الأجهزة، وعملاؤك لا يدفعون شيئًا. الشهري 5 دولارات لجهاز واحد، والسنوي 49 دولارًا لثلاثة أجهزة.',
+    en: 'Connecting to 4 different computers is free. With a subscription you connect to as many as you like, and your customers pay nothing. Monthly is $5 for one computer, yearly is $49 for three.', wa: true, go: 'pricing.html' },
   { id: 'code', k: ['كود', 'تفعيل', 'تجديد', 'اجدد', 'افعل', 'code', 'activat', 'renew', 'license', 'اجدد الاشتراك', 'تجديد الاشتراك'],
     ar: 'افتح صفحة «الاشتراك» في البرنامج، واكتب كود التفعيل، ثم اضغط «تفعيل». للتجديد اكتب الكود الجديد في المكان نفسه. تحصل على الكود منا عبر واتساب.',
-    en: 'Open Subscription in the program, enter the activation code and click Activate. To renew, enter the new code in the same place. You get the code from us on WhatsApp.', wa: true },
+    en: 'Open Subscription in the program, enter the activation code and click Activate. To renew, enter the new code in the same place. You get the code from us on WhatsApp.', wa: true, go: 'pricing.html' },
   { id: 'connect', k: ['اتصل', 'اتصال', 'اربط', 'ربط', 'كيف يعمل', 'طريقه', 'استخدم', 'رقم الجهاز', 'خطوات', 'connect', 'how does it work', 'how it works', 'use it', 'steps'],
     ar: 'ثبّت البرنامج على الجهازين. اطلب من صاحب الجهاز الآخر رقمه المكوّن من 9 خانات، واكتبه في خانة «الجهاز البعيد»، ثم اضغط «اتصال». تظهر الشاشة بعد أن يوافق.',
-    en: 'Install the program on both computers. Ask the other person for their 9-digit number, enter it under Remote computer and click Connect. You see the screen after they accept.', go: '#features' },
+    en: 'Install the program on both computers. Ask the other person for their 9-digit number, enter it under Remote computer and click Connect. You see the screen after they accept.', go: 'help.html#start' },
   { id: 'password', k: ['كلمه مرور', 'كلمه المرور', 'كلمه السر', 'باسورد', 'بدون موافقه', 'دون موافقه', 'جهازي من بعيد', 'غير المراقب', 'password', 'unattended', 'without approval', 'my own computer'],
     ar: 'للوصول إلى جهازك دون شخص أمامه، افتح «الأمان» ثم «فتح إعدادات الأمان» على ذلك الجهاز، وعيّن كلمة مرور، وأضف الجهاز الذي ستتصل منه إلى الأجهزة الموثوقة. ثم استخدم «اتصال بكلمة المرور».',
-    en: 'To reach your computer with nobody there, open Security > Open security settings on it, set a password and add the device you connect from as trusted. Then use "Connect with password".' },
+    en: 'To reach your computer with nobody there, open Security > Open security settings on it, set a password and add the device you connect from as trusted. Then use "Connect with password".', go: 'help.html#own' },
   { id: 'safe', k: ['امان', 'امن', 'خصوصيه', 'تجسس', 'يتجسس', 'اختراق', 'يخترق', 'تشفير', 'مشفر', 'دون علمي', 'بدون علمي', 'احتيال', 'secur', 'safe', 'privacy', 'encrypt', 'hack', 'spy', 'scam'],
     ar: 'لا يدخل أحد إلا بعد موافقتك، أو بكلمة مرور فعّلتها بنفسك لجهاز تثق به. الاتصال مشفّر، ويظهر شريط على الشاشة طوال الجلسة تقطع منه الاتصال. لا تقبل طلبًا من شخص لا تعرفه.',
-    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Never accept a request from somebody you don\'t know.', go: '#features' },
+    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Never accept a request from somebody you don\'t know.', go: 'security.html' },
   { id: 'files', k: ['ملف', 'نقل', 'انقل', 'ارسال ملفات', 'مجلد', 'نسخ', 'لصق', 'صور', 'file', 'transfer', 'folder', 'copy', 'paste', 'clipboard'],
     ar: 'أثناء الجلسة اضغط «الملفات»، ثم اختر الملفات أو المجلدات وأرسلها. يمكنك إيقاف النقل ومتابعته، أو النسخ في جهاز واللصق في الآخر.',
-    en: 'During a session click Files, choose files or folders and send them. You can pause and resume, or copy on one computer and paste on the other.', go: '#features' },
+    en: 'During a session click Files, choose files or folders and send them. You can pause and resume, or copy on one computer and paste on the other.', go: 'features.html#transfer' },
   { id: 'system', k: ['ويندوز', 'جوال', 'اندرويد', 'ايفون', 'ماك', 'لينكس', 'هاتف', 'متطلبات', 'يعمل على', 'windows', 'android', 'iphone', 'mac', 'linux', 'phone app', 'mobile', 'requirement', 'tablet'],
     ar: 'البرنامج مخصص لويندوز 10 و11 بنظام 64 بت. لا توجد نسخة للجوال أو ماك حاليًا.',
-    en: 'The program is made for 64-bit Windows 10 and 11. There is no version for phones or Mac at the moment.' },
+    en: 'The program is made for 64-bit Windows 10 and 11. There is no version for phones or Mac at the moment.', go: 'download.html' },
   { id: 'many', k: ['عده اجهزه', 'اكثر من جهاز', 'تبويب', 'اجهزه كثيره', 'several', 'multiple', 'many computers', 'tabs'],
     ar: 'نعم، يفتح كل جهاز في تبويب داخل نافذة واحدة، وتنتقل بينها بضغطة. المجاني يكفي لأربعة أجهزة مختلفة.',
-    en: 'Yes. Each computer opens as a tab in one window. The free version covers 4 different computers.' },
+    en: 'Yes. Each computer opens as a tab in one window. The free version covers 4 different computers.', go: 'features.html#organize' },
   { id: 'trouble', k: ['مشكل', 'لا يعمل', 'ما يعمل', 'لايعمل', 'ما اشتغل', 'لا يتصل', 'خطا', 'شاشه سودا', 'بطي', 'يقطع', 'ينقطع', 'problem', 'error', 'not work', 'doesn\'t work', 'does not work', 'black screen', 'slow', 'fail'],
     ar: 'تأكد أن الإنترنت يعمل وأن أحدث إصدار مثبّت على الجهازين. إذا استمرت المشكلة، فأرسل لنا صورة الشاشة على واتساب.',
-    en: 'Check that both computers are online and have the latest version. If the problem stays, send us a screenshot on WhatsApp.', wa: true },
+    en: 'Check that both computers are online and have the latest version. If the problem stays, send us a screenshot on WhatsApp.', wa: true, go: 'help.html#fixes' },
   { id: 'contact', k: ['تواصل', 'واتس', 'هاتف الشركه', 'رقمكم', 'ايميل', 'بريد', 'موظف', 'شخص حقيقي', 'اكلم', 'contact', 'whatsapp', 'email', 'human', 'phone number', 'talk to'],
     ar: 'يمكنك مراسلتنا على واتساب أو الاتصال بالرقم ‎+967 735 962 962‎، أو الكتابة إلى Engabobakrh@gmail.com.',
-    en: 'Message us on WhatsApp, call +967 735 962 962 or write to Engabobakrh@gmail.com.', wa: true },
+    en: 'Message us on WhatsApp, call +967 735 962 962 or write to Engabobakrh@gmail.com.', wa: true, go: 'contact.html' },
   { id: 'who', k: ['من انت', 'من انتم', 'الشركه', 'المطور', 'بكر', 'ذكاء', 'who are you', 'company', 'developer', 'bakr digital', 'robot', 'are you ai'],
     ar: 'أنا مساعد آلي بإجابات جاهزة عن BakrRemote، وهو برنامج من بكر الحلول الرقمية. لأي سؤال خاص راسلنا على واتساب.',
     en: 'I am an automatic assistant with prepared answers about BakrRemote, a program by Bakr Digital Solutions. For anything special, message us on WhatsApp.', wa: true },
   { id: 'what', k: ['ما هو', 'ماهو', 'ايش هو', 'وش هو', 'فائده', 'ميزات', 'مميزات', 'مزايا', 'what is', 'feature', 'what can'],
     ar: 'BakrRemote يتيح لك رؤية شاشة جهاز ويندوز آخر والتحكم به ونقل الملفات والمحادثة، بعد موافقة صاحبه.',
-    en: 'BakrRemote lets you see and control another Windows computer, transfer files and chat, after its owner agrees.', go: '#features' },
+    en: 'BakrRemote lets you see and control another Windows computer, transfer files and chat, after its owner agrees.', go: 'features.html' },
 ];
 
 const TEXT = {
   ar: {
     hi: 'مرحبًا، أنا المساعد الآلي لبرنامج BakrRemote. كيف أساعدك؟',
     none: 'لا أعرف إجابة هذا السؤال. اسأل فريقنا على واتساب، أو اختر أحد الأسئلة بالأسفل.',
-    wa: 'مراسلتنا على واتساب', go: 'عرض القسم', get: 'تحميل البرنامج',
+    wa: 'مراسلتنا على واتساب', go: 'اقرأ المزيد', get: 'تحميل البرنامج',
     chips: ['كيف أحمّل البرنامج؟', 'كم السعر؟', 'كيف أتصل بجهاز آخر؟', 'هل هو آمن؟', 'عندي مشكلة'],
   },
   en: {
     hi: 'Hello, I am the automatic assistant for BakrRemote. How can I help?',
     none: 'I don\'t know the answer to that. Ask our team on WhatsApp, or pick a question below.',
-    wa: 'Message us on WhatsApp', go: 'Show me', get: 'Download',
+    wa: 'Message us on WhatsApp', go: 'Read more', get: 'Download',
     chips: ['How do I download it?', 'What does it cost?', 'How do I connect?', 'Is it safe?', 'I have a problem'],
   },
 };
@@ -114,7 +119,8 @@ function addLink(text, href, id) {
   const a = document.createElement('a');
   a.href = href; a.append(icon(id), text);
   if (id === 'wa') a.className = 'wa';
-  if (!href.startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
+  if (href === FILE) a.dataset.dl = '';
+  else if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
   $('.log').append(a); $('.log').scrollTop = 1e6;
 }
 
@@ -144,8 +150,8 @@ function reply(question) {
     wait.remove();
     const a = findAnswer(question), t = words();
     add(a ? a[document.documentElement.lang] : t.none);
-    if (a?.get) addLink(t.get, $('#get').href, 'down');
-    if (a?.go) addLink(t.go, a.go, 'mon');
+    if (a?.get) addLink(t.get, FILE, 'down');
+    if (a?.go) addLink(t.go, a.go, 'web');
     if (!a || a.wa) addLink(t.wa, waLink('BakrRemote: ' + question), 'wa');
   }, 600);
 }
@@ -154,8 +160,10 @@ document.addEventListener('click', e => {
   const hit = s => e.target.closest(s);
   if (hit('[data-chat]')) { e.preventDefault(); return openChat(!hit('.ai') || !$('.chat').classList.contains('on')); }
   if (hit('[data-close]')) return openChat(false);
+  if (hit('[data-hide]')) { $('.toast').hidden = true; return; }
+  if (hit('[data-dl]')) { menu(false); $('.toast').hidden = false; }
   if (hit('[data-q]')) return reply(hit('[data-q]').dataset.q);
-  if (hit('.log a[href^="#"]') && innerWidth < 900) openChat(false);
+  if (hit('.log a:not([target])')) openChat(false);
 });
 
 document.addEventListener('submit', e => {
@@ -167,37 +175,204 @@ document.addEventListener('submit', e => {
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if ($('.head').classList.contains('open')) { menu(false); $('.burger').focus(); }
   if ($('.chat').classList.contains('on')) openChat(false);
 });
 
-addEventListener('scroll', () => $('.top').classList.toggle('up', scrollY > 10), { passive: true });
 
-// حركات الظهور: تعمل فقط للعناصر التي تحت الشاشة، والمحتوى يبقى ظاهرًا إن لم يعمل السكربت
+// قائمة الهاتف
+function menu(show) {
+  $('.head').classList.toggle('open', show);
+  $('.burger').setAttribute('aria-expanded', show);
+  document.body.style.overflow = show ? 'hidden' : '';
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const all = (s, from = document) => [...from.querySelectorAll(s)];
+
+// العرض الرئيسي: مؤشر واحد على شاشتين
+function scene(el) {
+  const big = el.querySelector('.big .desk');
+  let timers = [], free = false;
+  const home = [document.documentElement.dir === 'rtl' ? 18 : 82, 80];
+  const at = (x, y) => { el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%'); };
+  const press = () => {
+    el.classList.add('press');
+    setTimeout(() => el.classList.remove('press'), 180);
+    setTimeout(() => el.classList.add('fixed'), 260);
+  };
+  const target = () => {
+    const b = big.querySelector('.fix').getBoundingClientRect(), d = big.getBoundingClientRect();
+    return b.width ? [(b.left + b.width * .55 - d.left) / d.width * 100, (b.top + b.height * .5 - d.top) / d.height * 100] : [50, 60];
+  };
+  const play = () => {
+    if (free) return;
+    el.classList.add('auto'); el.classList.remove('fixed'); at(...home);
+    timers = [setTimeout(() => at(...target()), 900), setTimeout(press, 2200), setTimeout(() => at(...home), 3300)];
+  };
+  if (calm) { at(...target()); return; }
+  at(...home);
+  new IntersectionObserver((l, o) => { if (l.some(x => x.isIntersecting)) { o.disconnect(); play(); timers.push(setTimeout(play, 7500)); } }, { threshold: .4 }).observe(el);
+  const follow = e => {
+    const d = big.getBoundingClientRect();
+    if (!free) { free = true; timers.forEach(clearTimeout); el.classList.remove('auto', 'fixed'); }
+    at((e.clientX - d.left) / d.width * 100, (e.clientY - d.top) / d.height * 100);
+  };
+  big.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') follow(e); });
+  big.addEventListener('click', e => {
+    const was = el.classList.contains('fixed') && free;
+    follow(e);
+    if (e.target.closest('.fix') || e.pointerType === 'touch') press();
+    else if (was) el.classList.remove('fixed');
+  });
+}
+
+// تبويبات تعمل بالماوس ولوحة المفاتيح
+function tabs(el, k) {
+  const list = el.querySelector('[role=tablist]'), t = all('[role=tab]', list), p = all('[role=tabpanel]', el).filter(x => x.closest('[data-tabs]') === el);
+  const show = i => t.forEach((b, j) => {
+    b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; p[j].hidden = i !== j;
+    if (i === j && !calm) p[j].classList.add('play');
+  });
+  t.forEach((b, i) => {
+    b.id = `tab-${k}-${i}`; p[i].id = `panel-${k}-${i}`; b.setAttribute('aria-controls', p[i].id); p[i].setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('keydown', e => {
+      const back = document.documentElement.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft', next = back === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+      const step = [next, 'ArrowDown'].includes(e.key) ? 1 : [back, 'ArrowUp'].includes(e.key) ? -1 : 0;
+      if (!step) return;
+      e.preventDefault(); const n = (i + step + t.length) % t.length; show(n); t[n].focus();
+    });
+  });
+}
+
+function files(el) {
+  const go = () => {
+    el.classList.remove('sent'); el.querySelector('.prog').classList.remove('fin'); void el.offsetWidth;
+    el.classList.add('sent'); setTimeout(() => el.querySelector('.prog').classList.add('fin'), calm ? 0 : 1800);
+  };
+  el.querySelector('button').addEventListener('click', go);
+  if (!calm) new IntersectionObserver((l, o) => { if (l.some(x => x.isIntersecting)) { o.disconnect(); setTimeout(go, 700); } }, { threshold: .6 }).observe(el);
+}
+
+function ask(el) {
+  const out = el.querySelector('output'), text = out.querySelector('span');
+  const end = yes => { out.classList.toggle('no', !yes); text.textContent = yes ? text.dataset.y : text.dataset.n; el.classList.add('done'); out.querySelector('use').setAttribute('href', yes ? '#ok' : '#x'); el.querySelector('[data-again]').focus({ preventScroll: true }); };
+  el.querySelector('[data-yes]').addEventListener('click', () => end(true));
+  el.querySelector('[data-no]').addEventListener('click', () => end(false));
+  el.querySelector('[data-again]').addEventListener('click', () => { el.classList.remove('done'); el.querySelector('[data-yes]').focus({ preventScroll: true }); });
+}
+
+// أي خطة تكفيك؟
+function calc(el) {
+  const ar = document.documentElement.lang === 'ar', far = $('#c-far'), own = $('#c-own');
+  const run = () => {
+    const f = +far.value, o = +own.value;
+    all('output.n', el).forEach((x, i) => x.textContent = [f, o][i]);
+    const k = f <= 4 ? 0 : o === 1 ? 1 : o <= 3 ? 2 : 3;
+    $('#c-plan').textContent = (ar ? ['المجاني', 'الشهري', 'السنوي', 'خطة لفريقك'] : ['Free', 'Monthly', 'Yearly', 'A plan for your team'])[k];
+    $('#c-why').textContent = (ar
+      ? ['يكفيك مجانًا، حتى 4 أجهزة مختلفة من كل جهاز تتصل منه.', `${PRICE.month} دولارات كل شهر، من جهاز واحد إلى أي عدد من الأجهزة البعيدة.`, `${PRICE.year} دولارًا كل سنة، بكود واحد لثلاثة من أجهزتك.`, `نجهّز لك كودًا يناسب ${o} من أجهزتك.`]
+      : ['The free version is enough: up to 4 different computers from each one you connect from.', `$${PRICE.month} a month, from one computer to any number of remote ones.`, `$${PRICE.year} a year, with one code for three of your computers.`, `We prepare a code for ${o} of your computers.`])[k];
+    const b = $('#c-go');
+    b.textContent = k ? (ar ? (k < 3 ? 'اشترك عبر واتساب' : 'اطلب عرض سعر') : (k < 3 ? 'Subscribe on WhatsApp' : 'Get a quote')) : (ar ? 'حمّل مجانًا' : 'Download free');
+    b.href = k ? waLink(ar ? `مرحبًا، أريد الاشتراك في BakrRemote. أتصل من ${o} جهاز بنحو ${f} جهازًا.` : `Hello, I would like to subscribe to BakrRemote. I connect from ${o} computer(s) to about ${f}.`) : FILE;
+  };
+  far.addEventListener('input', run); own.addEventListener('input', run); run();
+}
+
+// البحث في المساعدة
+function help(box) {
+  const items = all('#helpbody details').map(d => [d, plain(d.textContent)]);
+  box.addEventListener('input', () => {
+    const q = plain(box.value).split(' ').filter(Boolean).flatMap(w => [w.replace(/^ال/, '')]);
+    let hits = 0;
+    for (const [d, t] of items) { const on = q.every(w => t.includes(w)); d.hidden = !on; hits += on; }
+    all('#helpbody .hsec').forEach(s => { if (s.querySelector('details')) s.hidden = !s.querySelector('details:not([hidden])'); });
+    $('#nohit').hidden = hits > 0;
+  });
+}
+
+function contact(form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = $('#f-msg').value.trim(), name = $('#f-name').value.trim(), topic = form.elements.topic.value;
+    $('#f-err').hidden = !!msg; $('#f-msg').setAttribute('aria-invalid', !msg);
+    if (!msg) return $('#f-msg').focus();
+    const text = `BakrRemote - ${topic}${name ? '\n' + name : ''}\n\n${msg}`;
+    if (e.submitter?.value === 'mail') location.href = `mailto:Engabobakrh@gmail.com?subject=${encodeURIComponent('BakrRemote - ' + topic)}&body=${encodeURIComponent(text)}`;
+    else open(waLink(text), '_blank', 'noopener');
+  });
+}
+
+// يفتح السؤال الذي يشير إليه الرابط
+function openHash() {
+  const id = decodeURIComponent(location.hash.slice(1)), d = id && document.getElementById(id);
+  if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+}
+
 function start() {
+  $('.burger').addEventListener('click', () => menu(!$('.head').classList.contains('open')));
+  all('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  all('.scene').forEach(scene); all('[data-tabs]').forEach(tabs); all('[data-files]').forEach(files); all('[data-ask]').forEach(ask);
+  if ($('[data-calc]')) calc($('[data-calc]'));
+  if ($('#find')) help($('#find'));
+  if ($('#ask')) contact($('#ask'));
+  openHash();
   if (!('IntersectionObserver' in window)) return;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = new IntersectionObserver(list => {
-    for (const x of list) if (x.isIntersecting) {
-      x.target.classList.remove('wait-in'); x.target.classList.add('come', 'play'); seen.unobserve(x.target);
-      x.target.addEventListener('animationend', e => { if (e.target === x.target) x.target.classList.remove('come'); });
-    }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  if (calm) return;
-  for (const el of document.querySelectorAll('.feat h2,.tile,.why h2,.gains li,.plan,.get .in>*')) {
-    if (el.getBoundingClientRect().top < innerHeight) continue;
-    const n = [...el.parentElement.children].indexOf(el);
-    el.style.setProperty('--d', `${(n % 2) * 0.12}s`);
-    el.classList.add('wait-in'); seen.observe(el);
+  // القسم الحالي في شريط المميزات
+  const jump = all('.jump a');
+  if (jump.length) {
+    const spy = new IntersectionObserver(l => l.forEach(x => {
+      if (!x.isIntersecting) return jump.forEach(a => a.hash === '#' + x.target.id && a.classList.remove('now'));
+      jump.forEach(a => { const on = a.hash === '#' + x.target.id; a.classList.toggle('now', on); if (on) { const r = a.parentElement; r.scrollTo({ left: a.offsetLeft - r.offsetLeft - r.clientWidth / 2 + a.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } });
+    }), { rootMargin: '-35% 0px -60%' });
+    all('.jumped').forEach(s => spy.observe(s));
   }
+  if (calm) return;
+  // ظهور هادئ لما تحت الشاشة. يبقى المحتوى ظاهرًا إن لم يعمل السكربت
+  const seen = new IntersectionObserver(l => l.forEach(x => {
+    if (!x.isIntersecting) return;
+    seen.unobserve(x.target); x.target.classList.remove('wait-in'); x.target.classList.add('come', 'play');
+    x.target.addEventListener('animationend', e => { if (e.target === x.target) x.target.classList.remove('come'); });
+  }), { rootMargin: '0px 0px -8%' });
+  all('.top2,.tile,.shots li,.extra li,.cards4 li,.steps li,.why li,.plan,.feat>*,.case>*,.tunnel,.locks li,.rel').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return el.classList.add('play');
+    el.style.setProperty('--d', `${[...el.parentElement.children].indexOf(el) % 3 * .09}s`);
+    el.classList.add('wait-in'); seen.observe(el);
+  });
 }
-start();
 
-// ميل خفيف للجهازين مع حركة الماوس
-if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-  addEventListener('pointermove', e => {
-    const kit = $('.kit');
-    if (!kit || scrollY > innerHeight) return;
-    kit.style.setProperty('--ry', `${(e.clientX / innerWidth - 0.5) * 7}deg`);
-    kit.style.setProperty('--rx', `${(0.5 - e.clientY / innerHeight) * 4}deg`);
-  }, { passive: true });
+// يأخذ رقم الإصدار ورابط الملف من آخر Release على GitHub، إن وُجد
+async function latest() {
+  let r = null;
+  try {
+    r = JSON.parse(sessionStorage.getItem('release'));
+    if (!r || Date.now() - r.at > 6e5) {
+      const d = await (await fetch(RELEASE)).json(), f = (d.assets || []).find(x => /\.exe$/i.test(x.name));
+      r = { at: Date.now(), url: f?.browser_download_url, size: f && Math.round(f.size / 1048576), ver: (f?.name.match(/\d+(\.\d+)+/) || d.tag_name?.match(/\d+(\.\d+)+/) || [])[0] };
+      sessionStorage.setItem('release', JSON.stringify(r));
+    }
+  } catch { return; }
+  if (!r?.url?.startsWith('https://github.com/')) return;
+  FILE = r.url;
+  all('[data-dl]').forEach(a => a.href = r.url);
+  if (r.ver) all('[data-ver]').forEach(x => x.textContent = r.ver);
+  all('[data-size]').forEach(x => x.textContent = r.size);
 }
+
+// إذا رُفعت نسخة أحدث من الصفحة والمتصفح يعرض نسخة محفوظة، يعيد تحميلها مرة واحدة
+async function fresh() {
+  if (!location.protocol.startsWith('http')) return;
+  const mine = Date.parse(document.lastModified), t0 = Date.now(), key = 'fresh:' + location.pathname;
+  try {
+    const h = (await fetch(location.pathname, { cache: 'no-cache' })).headers.get('last-modified');
+    if (!h || Date.parse(h) - mine < 1500 || sessionStorage.getItem(key) === h) return;
+    sessionStorage.setItem(key, h);
+    if (Date.now() - t0 < 4000 && scrollY < 80 && !document.activeElement?.matches('input,textarea')) location.reload();
+  } catch { /* يبقى الموقع كما هو */ }
+}
+
+addEventListener('scroll', () => $('.head').classList.toggle('up', scrollY > 8), { passive: true });
+addEventListener('hashchange', openHash);
+start(); latest(); fresh();
