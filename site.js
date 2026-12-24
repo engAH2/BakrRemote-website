@@ -1,4 +1,4 @@
-// BakrRemote: القائمة، الحركات، زر التحميل، والمساعد.
+// BakrRemote: الحركات والمساعد.
 // لتعديل إجابات المساعد عدّل القائمة ANSWERS: الكلمات k، ثم الإجابة بالعربية ar والإنجليزية en.
 'use strict';
 
@@ -14,23 +14,23 @@ const ANSWERS = [
     ar: 'يعرض ويندوز تحذيرًا لأن البرنامج غير موقّع رقميًا بعد. إذا حمّلته من هذا الموقع، فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال». لا تشغّل ملفًا حصلت عليه من مكان آخر.',
     en: 'Windows warns because the program is not digitally signed yet. If you downloaded it from this site, choose "More info", then "Run anyway". Don\'t run a file that you got elsewhere.' },
   { id: 'download', k: ['تحميل', 'حمل', 'تنزيل', 'نزل', 'تثبيت', 'ثبت', 'اثبت', 'احمل', 'رابط', 'نسخه', 'download', 'install', 'setup', 'get it'],
-    ar: 'حمّل البرنامج من قسم التحميل، ثم ثبّته على الجهازين. يحتاج إلى ويندوز 10 أو 11 بنظام 64 بت.',
-    en: 'Get the program from the download section and install it on both computers. It needs 64-bit Windows 10 or 11.', go: '#download' },
-  { id: 'price', k: ['سعر', 'اسعار', 'بكم', 'كم ثمن', 'كم يكلف', 'كم قيمه', 'تكلف', 'اشتراك', 'اشترك', 'شراء', 'اشتري', 'دفع', 'ادفع', 'مجاني', 'مجانا', 'فلوس', 'خصم', 'price', 'cost', 'pay', 'buy', 'free', 'subscri', 'how much'],
-    ar: 'الاتصال بأربعة أجهزة مختلفة مجاني. لأكثر من ذلك تحتاج إلى كود تفعيل، والسعر حسب عدد الأجهزة والمدة. راسلنا على واتساب لتعرف السعر.',
-    en: 'Connecting to 4 different computers is free. For more you need an activation code. The price depends on the number of computers and the duration. Message us on WhatsApp for a price.', wa: true },
+    ar: 'حمّل البرنامج من الزر التالي، ثم ثبّته على الجهازين. يحتاج إلى ويندوز 10 أو 11 بنظام 64 بت.',
+    en: 'Use the button below, then install it on both computers. It needs 64-bit Windows 10 or 11.', get: true },
+  { id: 'price', k: ['سعر', 'اسعار', 'بكم', 'كم ثمن', 'كم يكلف', 'كم قيمه', 'تكلف', 'اشتراك', 'اشترك', 'شراء', 'اشتري', 'عرض سعر', 'لماذا اشترك', 'دفع', 'ادفع', 'مجاني', 'مجانا', 'فلوس', 'خصم', 'price', 'cost', 'pay', 'buy', 'free', 'subscri', 'how much'],
+    ar: 'الاتصال بأربعة أجهزة مختلفة مجاني. مع الاشتراك تتصل بأي عدد من الأجهزة، وعملاؤك لا يدفعون شيئًا. السعر حسب المدة وعدد أجهزتك التي تتصل منها. راسلنا على واتساب لتعرف السعر.',
+    en: 'Connecting to 4 different computers is free. With a subscription you connect to as many as you like, and your customers pay nothing. The price depends on the duration and on how many of your own computers you connect from. Message us on WhatsApp for a price.', wa: true },
   { id: 'code', k: ['كود', 'تفعيل', 'تجديد', 'اجدد', 'افعل', 'code', 'activat', 'renew', 'license', 'اجدد الاشتراك', 'تجديد الاشتراك'],
     ar: 'افتح صفحة «الاشتراك» في البرنامج، واكتب كود التفعيل، ثم اضغط «تفعيل». للتجديد اكتب الكود الجديد في المكان نفسه. تحصل على الكود منا عبر واتساب.',
     en: 'Open Subscription in the program, enter the activation code and click Activate. To renew, enter the new code in the same place. You get the code from us on WhatsApp.', wa: true },
   { id: 'connect', k: ['اتصل', 'اتصال', 'اربط', 'ربط', 'كيف يعمل', 'طريقه', 'استخدم', 'رقم الجهاز', 'خطوات', 'connect', 'how does it work', 'how it works', 'use it', 'steps'],
     ar: 'ثبّت البرنامج على الجهازين. اطلب من صاحب الجهاز الآخر رقمه المكوّن من 9 خانات، واكتبه في خانة «الجهاز البعيد»، ثم اضغط «اتصال». تظهر الشاشة بعد أن يوافق.',
-    en: 'Install the program on both computers. Ask the other person for their 9-digit number, enter it under Remote computer and click Connect. You see the screen after they accept.', go: '#how' },
+    en: 'Install the program on both computers. Ask the other person for their 9-digit number, enter it under Remote computer and click Connect. You see the screen after they accept.', go: '#features' },
   { id: 'password', k: ['كلمه مرور', 'كلمه المرور', 'كلمه السر', 'باسورد', 'بدون موافقه', 'دون موافقه', 'جهازي من بعيد', 'غير المراقب', 'password', 'unattended', 'without approval', 'my own computer'],
     ar: 'للوصول إلى جهازك دون شخص أمامه، افتح «الأمان» ثم «فتح إعدادات الأمان» على ذلك الجهاز، وعيّن كلمة مرور، وأضف الجهاز الذي ستتصل منه إلى الأجهزة الموثوقة. ثم استخدم «اتصال بكلمة المرور».',
     en: 'To reach your computer with nobody there, open Security > Open security settings on it, set a password and add the device you connect from as trusted. Then use "Connect with password".' },
   { id: 'safe', k: ['امان', 'امن', 'خصوصيه', 'تجسس', 'يتجسس', 'اختراق', 'يخترق', 'تشفير', 'مشفر', 'دون علمي', 'بدون علمي', 'احتيال', 'secur', 'safe', 'privacy', 'encrypt', 'hack', 'spy', 'scam'],
     ar: 'لا يدخل أحد إلا بعد موافقتك، أو بكلمة مرور فعّلتها بنفسك لجهاز تثق به. الاتصال مشفّر، ويظهر شريط على الشاشة طوال الجلسة تقطع منه الاتصال. لا تقبل طلبًا من شخص لا تعرفه.',
-    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Never accept a request from somebody you don\'t know.', go: '#privacy' },
+    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Never accept a request from somebody you don\'t know.', go: '#features' },
   { id: 'files', k: ['ملف', 'نقل', 'انقل', 'ارسال ملفات', 'مجلد', 'نسخ', 'لصق', 'صور', 'file', 'transfer', 'folder', 'copy', 'paste', 'clipboard'],
     ar: 'أثناء الجلسة اضغط «الملفات»، ثم اختر الملفات أو المجلدات وأرسلها. يمكنك إيقاف النقل ومتابعته، أو النسخ في جهاز واللصق في الآخر.',
     en: 'During a session click Files, choose files or folders and send them. You can pause and resume, or copy on one computer and paste on the other.', go: '#features' },
@@ -58,17 +58,13 @@ const TEXT = {
   ar: {
     hi: 'مرحبًا، أنا المساعد الآلي لبرنامج BakrRemote. كيف أساعدك؟',
     none: 'لا أعرف إجابة هذا السؤال. اسأل فريقنا على واتساب، أو اختر أحد الأسئلة بالأسفل.',
-    nofile: 'رابط التحميل غير متاح الآن. اطلبه منا على واتساب وسنرسله لك.',
-    preview: 'هذه معاينة خاصة. سيبدأ التحميل من هذا الزر بعد رفع الموقع على الاستضافة.',
-    wa: 'مراسلتنا على واتساب', go: 'عرض القسم', want: 'أريد رابط تحميل BakrRemote',
+    wa: 'مراسلتنا على واتساب', go: 'عرض القسم', get: 'تحميل البرنامج',
     chips: ['كيف أحمّل البرنامج؟', 'كم السعر؟', 'كيف أتصل بجهاز آخر؟', 'هل هو آمن؟', 'عندي مشكلة'],
   },
   en: {
     hi: 'Hello, I am the automatic assistant for BakrRemote. How can I help?',
     none: 'I don\'t know the answer to that. Ask our team on WhatsApp, or pick a question below.',
-    nofile: 'The download is not available right now. Ask us on WhatsApp and we will send it.',
-    preview: 'This is a private preview. The download starts from this button once the site is on its hosting.',
-    wa: 'Message us on WhatsApp', go: 'Show me', want: 'I would like the download link for BakrRemote',
+    wa: 'Message us on WhatsApp', go: 'Show me', get: 'Download',
     chips: ['How do I download it?', 'What does it cost?', 'How do I connect?', 'Is it safe?', 'I have a problem'],
   },
 };
@@ -118,6 +114,7 @@ function addLink(text, href, id) {
   const a = document.createElement('a');
   a.href = href; a.append(icon(id), text);
   if (id === 'wa') a.className = 'wa';
+  if (!href.startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
   $('.log').append(a); $('.log').scrollTop = 1e6;
 }
 
@@ -147,37 +144,17 @@ function reply(question) {
     wait.remove();
     const a = findAnswer(question), t = words();
     add(a ? a[document.documentElement.lang] : t.none);
+    if (a?.get) addLink(t.get, $('#get').href, 'down');
     if (a?.go) addLink(t.go, a.go, 'mon');
     if (!a || a.wa) addLink(t.wa, waLink('BakrRemote: ' + question), 'wa');
   }, 600);
 }
 
-// يتأكد أن ملف البرنامج موجود على الاستضافة قبل بدء التحميل
-async function download(link) {
-  const t = words();
-  if (document.documentElement.dataset.preview) { openChat(); add(t.preview); return; }
-  let there = true;
-  try {
-    const r = await fetch(link.href, { method: 'HEAD' });
-    there = r.ok && !(r.headers.get('content-type') || '').includes('text/html');
-  } catch { /* تعذر الفحص: نترك المتصفح يحاول */ }
-  if (there) location.href = link.href;
-  else { openChat(); add(t.nofile); addLink(t.wa, waLink(t.want), 'wa'); }
-}
-
-function menu(open) {
-  $('.top').classList.toggle('open', open);
-  $('.menu').setAttribute('aria-expanded', open);
-}
-
 document.addEventListener('click', e => {
   const hit = s => e.target.closest(s);
-  if (hit('.menu')) return menu(!$('.top').classList.contains('open'));
-  if (hit('nav a') || !hit('.top')) menu(false);
   if (hit('[data-chat]')) { e.preventDefault(); return openChat(!hit('.ai') || !$('.chat').classList.contains('on')); }
   if (hit('[data-close]')) return openChat(false);
   if (hit('[data-q]')) return reply(hit('[data-q]').dataset.q);
-  if (hit('#get')) { e.preventDefault(); return download(hit('#get')); }
   if (hit('.log a[href^="#"]') && innerWidth < 900) openChat(false);
 });
 
@@ -191,7 +168,6 @@ document.addEventListener('submit', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('.chat').classList.contains('on')) openChat(false);
-  menu(false);
 });
 
 addEventListener('scroll', () => $('.top').classList.toggle('up', scrollY > 10), { passive: true });
@@ -207,11 +183,21 @@ function start() {
     }
   }, { rootMargin: '0px 0px -8% 0px' });
   if (calm) return;
-  for (const el of document.querySelectorAll('.head,.steps li,.card,.priv>*,.dl .in>*,.faq>*,.cta h2,.cta .lead,.ways a')) {
+  for (const el of document.querySelectorAll('.feat h2,.tile,.why h2,.gains li,.plan,.get .in>*')) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
     const n = [...el.parentElement.children].indexOf(el);
-    el.style.setProperty('--d', `${(n % 3) * 0.09}s`);
+    el.style.setProperty('--d', `${(n % 2) * 0.12}s`);
     el.classList.add('wait-in'); seen.observe(el);
   }
 }
 start();
+
+// ميل خفيف للجهازين مع حركة الماوس
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  addEventListener('pointermove', e => {
+    const kit = $('.kit');
+    if (!kit || scrollY > innerHeight) return;
+    kit.style.setProperty('--ry', `${(e.clientX / innerWidth - 0.5) * 7}deg`);
+    kit.style.setProperty('--rx', `${(0.5 - e.clientY / innerHeight) * 4}deg`);
+  }, { passive: true });
+}
