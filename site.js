@@ -40,9 +40,12 @@ const ANSWERS = [
   { id: 'files', k: ['ملف', 'نقل', 'انقل', 'ارسال ملفات', 'مجلد', 'نسخ', 'لصق', 'صور', 'file', 'transfer', 'folder', 'copy', 'paste', 'clipboard'],
     ar: 'أثناء الجلسة اضغط «الملفات»، ثم اختر الملفات أو المجلدات وأرسلها. يمكنك إيقاف النقل ومتابعته، أو النسخ في جهاز واللصق في الآخر.',
     en: 'During a session click Files, choose files or folders and send them. You can pause and resume, or copy on one computer and paste on the other.', go: 'features.html#transfer' },
-  { id: 'system', k: ['ويندوز', 'جوال', 'اندرويد', 'ايفون', 'ماك', 'لينكس', 'هاتف', 'متطلبات', 'يعمل على', 'windows', 'android', 'iphone', 'mac', 'linux', 'phone app', 'mobile', 'requirement', 'tablet'],
-    ar: 'البرنامج مخصص لويندوز 10 و11 بنظام 64 بت. لا توجد نسخة للجوال أو ماك حاليًا.',
-    en: 'The program is made for 64-bit Windows 10 and 11. There is no version for phones or Mac at the moment.', go: 'download.html' },
+  { id: 'phone', w: 8, k: ['جوال', 'موبايل', 'اندرويد', 'ايفون', 'ايباد', 'تلفوني', 'هاتفي', 'من الهاتف', 'من التلفون', 'apk', 'android', 'iphone', 'ipad', 'ios', 'phone app', 'mobile', 'my phone', 'from a phone', 'from the phone'],
+    ar: 'نعم، يمكنك التحكم بلابتوبك من أندرويد وآيفون. في الصفحة التالية التحميل وخطوات التثبيت والاتصال. ويجب أن يكون برنامج ويندوز مثبّتًا على اللابتوب.',
+    en: 'Yes, you can control your laptop from Android and iPhone. The next page has the download, setup and connection steps. The Windows program must be installed on the laptop.', go: 'mobile.html' },
+  { id: 'system', k: ['ويندوز', 'ماك', 'لينكس', 'متطلبات', 'يعمل على', 'windows', 'mac', 'linux', 'requirement', 'tablet'],
+    ar: 'البرنامج الأساسي لويندوز 10 و11 بنظام 64 بت، ومعه تطبيق للتحكم من أندرويد وآيفون. لا توجد نسخة لماك حاليًا.',
+    en: 'The main program is for 64-bit Windows 10 and 11, with an app to control it from Android and iPhone. There is no Mac version at the moment.', go: 'download.html' },
   { id: 'many', k: ['عده اجهزه', 'اكثر من جهاز', 'تبويب', 'اجهزه كثيره', 'several', 'multiple', 'many computers', 'tabs'],
     ar: 'نعم، يمكنك الاتصال بعدة أجهزة معًا، كل جهاز في نافذة مستقلة أو في تبويبات. والخطة المجانية تشمل 4 أجهزة مختلفة.',
     en: 'Yes. You can connect to several computers at once, in separate windows or in tabs. The free version covers 4 different computers.', go: 'features.html#organize' },
@@ -64,14 +67,14 @@ const TEXT = {
   ar: {
     hi: 'مرحبًا، أنا المساعد الآلي لبرنامج BakrRemote. كيف أساعدك؟',
     none: 'لا أعرف إجابة هذا السؤال. اسأل فريقنا على واتساب، أو اختر أحد الأسئلة بالأسفل.',
-    wa: 'مراسلتنا على واتساب', go: 'اقرأ المزيد', get: 'تحميل البرنامج',
-    chips: ['كيف أحمّل البرنامج؟', 'كم السعر؟', 'كيف أتصل بجهاز آخر؟', 'هل هو آمن؟', 'عندي مشكلة'],
+    wa: 'مراسلتنا على واتساب', go: 'اقرأ المزيد', phone: 'هذا الملف لويندوز. افتح تطبيق الجوال', get: 'تحميل البرنامج',
+    chips: ['كيف أحمّل البرنامج؟', 'كيف أتحكم من الجوال؟', 'كم السعر؟', 'كيف أتصل بجهاز آخر؟', 'هل هو آمن؟', 'عندي مشكلة'],
   },
   en: {
     hi: 'Hello, I am the automatic assistant for BakrRemote. How can I help?',
     none: 'I don\'t know the answer to that. Ask our team on WhatsApp, or pick a question below.',
-    wa: 'Message us on WhatsApp', go: 'Read more', get: 'Download',
-    chips: ['How do I download it?', 'What does it cost?', 'How do I connect?', 'Is it safe?', 'I have a problem'],
+    wa: 'Message us on WhatsApp', go: 'Read more', phone: 'This file is for Windows. Open the phone app', get: 'Download',
+    chips: ['How do I download it?', 'Can I use my phone?', 'What does it cost?', 'How do I connect?', 'Is it safe?', 'I have a problem'],
   },
 };
 
@@ -98,6 +101,7 @@ function findAnswer(question) {
       if (hit) score += k === 'ويندوز' || k === 'windows' ? 2 : k.length + (k.includes(' ') ? 4 : 0);
     }
     if (a.id === 'hello' || a.id === 'thanks') score = Math.min(score, 1);
+    if (score && a.w) score += a.w;
     if (score > top) { top = score; best = a; }
   }
   return best;
@@ -162,7 +166,12 @@ document.addEventListener('click', e => {
   if (hit('[data-chat]')) { e.preventDefault(); return openChat(!hit('.ai') || !$('.chat').classList.contains('on')); }
   if (hit('[data-close]')) return openChat(false);
   if (hit('[data-hide]')) { $('.toast').hidden = true; return; }
-  if (hit('[data-dl]')) { menu(false); $('.toast').hidden = false; }
+  if (hit('[data-dl]')) {
+    menu(false); $('.toast').hidden = false;
+    // ملف ويندوز لا يعمل على الجوال، فندلّ الزائر على تطبيق الجوال
+    const link = $('.toast a');
+    if (/Android|iPhone|iPad/.test(navigator.userAgent)) { link.href = link.getAttribute('href').replace('download.html#install', 'mobile.html'); link.textContent = words().phone; }
+  }
   if (hit('[data-q]')) return reply(hit('[data-q]').dataset.q);
   if (hit('.log a:not([target])')) openChat(false);
 });
