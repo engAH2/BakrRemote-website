@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://engah2.github.io/BakrRemote-website/sitemap.xml
+Sitemap: https://remote.bakrsol.com/sitemap.xml

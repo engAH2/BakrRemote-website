@@ -3,9 +3,10 @@
 'use strict';
 
 // رابط التحميل المباشر. إذا نشرت ملف exe في Releases على GitHub، يأخذ الموقع أحدثها وحده
-let FILE = 'https://drive.usercontent.google.com/download?id=1SvwQCuLGeMnW5v_1LeA4N7qJF2G79gnq&export=download&confirm=t';
+let FILE = 'https://drive.usercontent.google.com/download?id=1vC6ep2DAqffpApiPlzjTYT1yzQ7qmMo9&export=download&confirm=t';
+// فعّلها بعد نشر ملف exe في Releases على GitHub
+const AUTO_RELEASE = false;
 const RELEASE = 'https://api.github.com/repos/engah2/BakrRemote-website/releases/latest';
-const PRICE = { month: 5, year: 49 };
 
 const PHONE = '967735962962';
 
@@ -16,14 +17,14 @@ const ANSWERS = [
   { id: 'thanks', k: ['شكر', 'تسلم', 'يعطيك العافيه', 'thank', 'thx'],
     ar: 'على الرحب والسعة. هل لديك سؤال آخر؟', en: 'You are welcome. Anything else?' },
   { id: 'warning', k: ['تحذير', 'فيروس', 'موقع رقميا', 'توقيع', 'smartscreen', 'smart app', 'سمارت', 'الذكي', 'يمنع', 'محظور', 'warning', 'virus', 'signed', 'blocked'],
-    ar: 'يسأل ويندوز عن البرامج التي لم توقَّع رقميًا بعد. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال». وإذا ظهر اسم Smart App Control، فاتبع الصور. استخدم الملف الذي حمّلته من هذا الموقع فقط.',
-    en: 'Windows asks about programs that are not digitally signed yet. Click "More info", then "Run anyway". If you see the name Smart App Control, follow the pictures. Use only the file from this site.', go: 'download.html#install' },
+    ar: 'نزّل الملف من موقعنا الرسمي فقط، وأبقِ برامج الحماية مفعّلة. وإن منع ويندوز تشغيله، فراسلنا على واتساب وسنساعدك.',
+    en: 'Download the file from our official website only and keep your protection on. If Windows blocks it, message us on WhatsApp and we will help.', go: 'download.html#install', wa: true },
   { id: 'download', k: ['تحميل', 'حمل', 'تنزيل', 'نزل', 'تثبيت', 'ثبت', 'اثبت', 'احمل', 'رابط', 'نسخه', 'download', 'install', 'setup', 'get it'],
     ar: 'حمّل البرنامج من الزر التالي، ثم ثبّته على الجهازين. يحتاج إلى ويندوز 10 أو 11 بنظام 64 بت.',
     en: 'Use the button below, then install it on both computers. It needs 64-bit Windows 10 or 11.', get: true },
   { id: 'price', k: ['سعر', 'اسعار', 'بكم', 'كم ثمن', 'كم يكلف', 'كم قيمه', 'تكلف', 'اشتراك', 'اشترك', 'شراء', 'اشتري', 'عرض سعر', 'لماذا اشترك', 'دفع', 'ادفع', 'مجاني', 'مجانا', 'فلوس', 'خصم', 'price', 'cost', 'pay', 'buy', 'free', 'subscri', 'how much'],
-    ar: 'الاتصال بأربعة أجهزة مختلفة مجاني. مع الاشتراك تتصل بأي عدد من الأجهزة، وعملاؤك لا يدفعون شيئًا. الشهري 5 دولارات لجهاز واحد، والسنوي 49 دولارًا لثلاثة أجهزة.',
-    en: 'Connecting to 4 different computers is free. With a subscription you connect to as many as you like, and your customers pay nothing. Monthly is $5 for one computer, yearly is $49 for three.', wa: true, go: 'pricing.html' },
+    ar: 'الاتصال بأربعة أجهزة مختلفة مجاني. والباقات: الفردية 5 دولارات شهريًا لجهاز واحد، والمكتب 12 دولارًا لثلاثة أجهزة، والأعمال 29 دولارًا لعشرة أجهزة. ولا يدفع عملاؤك شيئًا.',
+    en: 'Connecting to 4 different computers is free. Plans: Solo $5 a month for one computer, Office $12 for three, Business $29 for ten. Your customers pay nothing.', wa: true, go: 'pricing.html' },
   { id: 'code', k: ['كود', 'تفعيل', 'تجديد', 'اجدد', 'افعل', 'code', 'activat', 'renew', 'license', 'اجدد الاشتراك', 'تجديد الاشتراك'],
     ar: 'افتح صفحة «الاشتراك» في البرنامج، واكتب كود التفعيل، ثم اضغط «تفعيل». للتجديد اكتب الكود الجديد في المكان نفسه. تحصل على الكود منا عبر واتساب.',
     en: 'Open Subscription in the program, enter the activation code and click Activate. To renew, enter the new code in the same place. You get the code from us on WhatsApp.', wa: true, go: 'pricing.html' },
@@ -43,14 +44,14 @@ const ANSWERS = [
     ar: 'البرنامج مخصص لويندوز 10 و11 بنظام 64 بت. لا توجد نسخة للجوال أو ماك حاليًا.',
     en: 'The program is made for 64-bit Windows 10 and 11. There is no version for phones or Mac at the moment.', go: 'download.html' },
   { id: 'many', k: ['عده اجهزه', 'اكثر من جهاز', 'تبويب', 'اجهزه كثيره', 'several', 'multiple', 'many computers', 'tabs'],
-    ar: 'نعم، يفتح كل جهاز في تبويب داخل نافذة واحدة، وتنتقل بينها بضغطة. المجاني يكفي لأربعة أجهزة مختلفة.',
-    en: 'Yes. Each computer opens as a tab in one window. The free version covers 4 different computers.', go: 'features.html#organize' },
+    ar: 'نعم، يمكنك الاتصال بعدة أجهزة معًا، كل جهاز في نافذة مستقلة أو في تبويبات. والخطة المجانية تشمل 4 أجهزة مختلفة.',
+    en: 'Yes. You can connect to several computers at once, in separate windows or in tabs. The free version covers 4 different computers.', go: 'features.html#organize' },
   { id: 'trouble', k: ['مشكل', 'لا يعمل', 'ما يعمل', 'لايعمل', 'ما اشتغل', 'لا يتصل', 'خطا', 'شاشه سودا', 'بطي', 'يقطع', 'ينقطع', 'problem', 'error', 'not work', 'doesn\'t work', 'does not work', 'black screen', 'slow', 'fail'],
     ar: 'تأكد أن الإنترنت يعمل وأن أحدث إصدار مثبّت على الجهازين. إذا استمرت المشكلة، فأرسل لنا صورة الشاشة على واتساب.',
     en: 'Check that both computers are online and have the latest version. If the problem stays, send us a screenshot on WhatsApp.', wa: true, go: 'help.html#fixes' },
   { id: 'contact', k: ['تواصل', 'واتس', 'هاتف الشركه', 'رقمكم', 'ايميل', 'بريد', 'موظف', 'شخص حقيقي', 'اكلم', 'contact', 'whatsapp', 'email', 'human', 'phone number', 'talk to'],
-    ar: 'يمكنك مراسلتنا على واتساب أو الاتصال بالرقم ‎+967 735 962 962‎، أو الكتابة إلى Engabobakrh@gmail.com.',
-    en: 'Message us on WhatsApp, call +967 735 962 962 or write to Engabobakrh@gmail.com.', wa: true, go: 'contact.html' },
+    ar: 'يمكنك مراسلتنا على واتساب أو الاتصال بالرقم ‎+967 735 962 962‎، أو الكتابة إلى support@bakrsol.com.',
+    en: 'Message us on WhatsApp, call +967 735 962 962 or write to support@bakrsol.com.', wa: true, go: 'contact.html' },
   { id: 'who', k: ['من انت', 'من انتم', 'الشركه', 'المطور', 'بكر', 'ذكاء', 'who are you', 'company', 'developer', 'bakr digital', 'robot', 'are you ai'],
     ar: 'أنا مساعد آلي بإجابات جاهزة عن BakrRemote، وهو برنامج من بكر الحلول الرقمية. لأي سؤال خاص راسلنا على واتساب.',
     en: 'I am an automatic assistant with prepared answers about BakrRemote, a program by Bakr Digital Solutions. For anything special, message us on WhatsApp.', wa: true },
@@ -269,13 +270,13 @@ function calc(el) {
   const run = () => {
     const f = +far.value, o = +own.value;
     all('output.n', el).forEach((x, i) => x.textContent = [f, o][i]);
-    const k = f <= 4 ? 0 : o === 1 ? 1 : o <= 3 ? 2 : 3;
-    $('#c-plan').textContent = (ar ? ['المجاني', 'الشهري', 'السنوي', 'خطة لفريقك'] : ['Free', 'Monthly', 'Yearly', 'A plan for your team'])[k];
+    const k = f <= 4 ? 0 : o === 1 ? 1 : o <= 3 ? 2 : o <= 10 ? 3 : 4;
+    $('#c-plan').textContent = (ar ? ['المجانية', 'الفردية', 'باقة المكتب', 'باقة الأعمال', 'خطة خاصة لفريقك'] : ['Free', 'Solo', 'Office', 'Business', 'A custom plan'])[k];
     $('#c-why').textContent = (ar
-      ? ['يكفيك مجانًا، حتى 4 أجهزة مختلفة من كل جهاز تتصل منه.', `${PRICE.month} دولارات كل شهر، من جهاز واحد إلى أي عدد من الأجهزة البعيدة.`, `${PRICE.year} دولارًا كل سنة، بكود واحد لثلاثة من أجهزتك.`, `نجهّز لك كودًا يناسب ${o} من أجهزتك.`]
-      : ['The free version is enough: up to 4 different computers from each one you connect from.', `$${PRICE.month} a month, from one computer to any number of remote ones.`, `$${PRICE.year} a year, with one code for three of your computers.`, `We prepare a code for ${o} of your computers.`])[k];
+      ? ['تكفيك مجانًا، حتى 4 أجهزة مختلفة.', '5 دولارات شهريًا أو 49 سنويًا، من جهاز واحد إلى أي عدد من الأجهزة.', '12 دولارًا شهريًا أو 119 سنويًا، بكود واحد لثلاثة من أجهزتك.', '29 دولارًا شهريًا أو 289 سنويًا، بكود واحد لعشرة من أجهزتك.', `نجهّز لك خطة تناسب ${o} جهازًا تتصل منها.`]
+      : ['The free plan is enough: up to 4 different computers.', '$5 a month or $49 a year, from one computer to any number.', '$12 a month or $119 a year, one code for three of your computers.', '$29 a month or $289 a year, one code for ten of your computers.', `We prepare a plan for your ${o} computers.`])[k];
     const b = $('#c-go');
-    b.textContent = k ? (ar ? (k < 3 ? 'اشترك عبر واتساب' : 'اطلب عرض سعر') : (k < 3 ? 'Subscribe on WhatsApp' : 'Get a quote')) : (ar ? 'حمّل مجانًا' : 'Download free');
+    b.textContent = k ? (ar ? (k < 4 ? 'اشترك عبر واتساب' : 'اطلب عرض سعر') : (k < 4 ? 'Subscribe on WhatsApp' : 'Get a quote')) : (ar ? 'حمّل مجانًا' : 'Download free');
     b.href = k ? waLink(ar ? `مرحبًا، أريد الاشتراك في BakrRemote. أتصل من ${o} جهاز بنحو ${f} جهازًا.` : `Hello, I would like to subscribe to BakrRemote. I connect from ${o} computer(s) to about ${f}.`) : FILE;
   };
   far.addEventListener('input', run); own.addEventListener('input', run); run();
@@ -294,14 +295,37 @@ function help(box) {
 }
 
 function contact(form) {
+  const MAIL = { 'المبيعات': 'sales@bakrsol.com', Sales: 'sales@bakrsol.com', 'الدعم الفني': 'support@bakrsol.com', Support: 'support@bakrsol.com' };
+  // الإرسال من الموقع عبر FormSubmit إلى بريد القسم المختار
+  async function send(btn, { name, topic, msg }) {
+    const box = $('#f-contact'), contact = box.value.trim();
+    $('#f-need').hidden = !!contact; box.setAttribute('aria-invalid', !contact);
+    $('#f-ok').hidden = $('#f-fail').hidden = true;
+    if (!contact) return box.focus();
+    const to = MAIL[topic] || 'info@bakrsol.com';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + to, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ _subject: 'BakrRemote - ' + topic, _template: 'table', _honey: $('#f-web').value,
+          name, contact, topic, message: msg, ...(/^\S+@\S+\.\S+$/.test(contact) && { email: contact }) }),
+      });
+      const data = await res.json();
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+      form.reset(); $('#f-ok').hidden = false;
+    } catch {
+      const a = $('#f-fail a'); a.href = `mailto:${to}?subject=${encodeURIComponent('BakrRemote - ' + topic)}&body=${encodeURIComponent(msg)}`; a.textContent = to;
+      $('#f-fail').hidden = false;
+    } finally { btn.disabled = false; }
+  }
   form.addEventListener('submit', e => {
     e.preventDefault();
     const msg = $('#f-msg').value.trim(), name = $('#f-name').value.trim(), topic = form.elements.topic.value;
     $('#f-err').hidden = !!msg; $('#f-msg').setAttribute('aria-invalid', !msg);
     if (!msg) return $('#f-msg').focus();
     const text = `BakrRemote - ${topic}${name ? '\n' + name : ''}\n\n${msg}`;
-    if (e.submitter?.value === 'mail') location.href = `mailto:Engabobakrh@gmail.com?subject=${encodeURIComponent('BakrRemote - ' + topic)}&body=${encodeURIComponent(text)}`;
-    else open(waLink(text), '_blank', 'noopener');
+    if (e.submitter?.value === 'wa') return void open(waLink(text), '_blank', 'noopener');
+    send(e.submitter || $('button[value=site]', form), { name, topic, msg });
   });
 }
 
@@ -336,7 +360,7 @@ function start() {
     seen.unobserve(x.target); x.target.classList.remove('wait-in'); x.target.classList.add('come', 'play');
     x.target.addEventListener('animationend', e => { if (e.target === x.target) x.target.classList.remove('come'); });
   }), { rootMargin: '0px 0px -8%' });
-  all('.top2,.tile,.shots li,.extra li,.cards4 li,.steps li,.why li,.plan,.feat>*,.case>*,.tunnel,.locks li,.rel').forEach(el => {
+  all('.xshow>*,.xstats>*>*,.gal>*,.sec>*>h2,.faq details,.top2,.tile,.shots li,.extra li,.cards4 li,.steps li,.why li,.plan,.feat>*,.case>*,.tunnel,.locks li,.rel').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return el.classList.add('play');
     el.style.setProperty('--d', `${[...el.parentElement.children].indexOf(el) % 3 * .09}s`);
     el.classList.add('wait-in'); seen.observe(el);
@@ -345,6 +369,7 @@ function start() {
 
 // يأخذ رقم الإصدار ورابط الملف من آخر Release على GitHub، إن وُجد
 async function latest() {
+  if (!AUTO_RELEASE) return;
   let r = null;
   try {
     r = JSON.parse(sessionStorage.getItem('release'));
@@ -366,7 +391,7 @@ async function fresh() {
   if (!location.protocol.startsWith('http')) return;
   const mine = Date.parse(document.lastModified), t0 = Date.now(), key = 'fresh:' + location.pathname;
   try {
-    const h = (await fetch(location.pathname, { cache: 'no-cache' })).headers.get('last-modified');
+    const h = (await fetch(location.pathname, { method: 'HEAD', cache: 'no-cache' })).headers.get('last-modified');
     if (!h || Date.parse(h) - mine < 1500 || sessionStorage.getItem(key) === h) return;
     sessionStorage.setItem(key, h);
     if (Date.now() - t0 < 4000 && scrollY < 80 && !document.activeElement?.matches('input,textarea')) location.reload();
@@ -375,4 +400,49 @@ async function fresh() {
 
 addEventListener('scroll', () => $('.head').classList.toggle('up', scrollY > 8), { passive: true });
 addEventListener('hashchange', openHash);
+// شريط تقدّم مضيء أعلى الصفحة
+const bar = document.body.appendChild(document.createElement('div'));
+bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+const progress = () => bar.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+addEventListener('scroll', progress, { passive: true }); addEventListener('resize', progress); progress();
+// إضاءة القسم الذي ينتقل إليه الزائر
+const light = hash => {
+  const t = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!t) return;
+  t.classList.remove('lit'); void t.offsetWidth; t.classList.add('lit');
+  setTimeout(() => t.classList.remove('lit'), 1800);
+};
+addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) light(a.hash); });
+light(location.hash);
+// ضوء يتبع المؤشر على البطاقات والواجهة الداكنة
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches)
+  addEventListener('pointermove', e => {
+    const c = e.target.closest?.('.xhero,.plan,.why li,.extra li,.cards4 li,.tile,.redband');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }, { passive: true });
 start(); latest(); fresh();
+
+// عرض الصور فوق الصفحة مع زر إغلاق. دون السكربت يفتح الرابط الصورة كالمعتاد
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$=".webp"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
+  e.preventDefault();
+  const box = document.createElement('dialog'), img = document.createElement('img'), btn = document.createElement('button');
+  const label = document.documentElement.lang === 'en' ? 'Close' : 'إغلاق';
+  box.className = 'zoom';
+  img.src = a.href;
+  img.alt = a.querySelector('img')?.alt || '';
+  btn.type = 'button';
+  btn.append(icon('x'), label);
+  box.append(btn, img);
+  box.addEventListener('click', ev => { if (ev.target !== img) box.close(); });
+  box.addEventListener('close', () => { box.remove(); document.body.style.overflow = ''; a.focus({ preventScroll: true }); });
+  document.body.append(box);
+  document.body.style.overflow = 'hidden';
+  box.showModal();
+});
+if(location.protocol==='http:'&&location.hostname==='remote.bakrsol.com')location.replace('https:'+location.href.slice(5));
+// على الخادم يظهر العنوان نظيفًا دون index.html، ومن الملفات المحلية يبقى المسار كما هو
+if(location.protocol.startsWith('http')&&location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);
