@@ -1,11 +1,12 @@
 // BakrRemote: المساعد والقائمة والحركات.
 // لتعديل إجابات المساعد عدّل القائمة ANSWERS: الكلمات k، ثم الإجابة بالعربية ar والإنجليزية en.
 'use strict';
+document.documentElement.classList.add('js');
 
 // رابط التحميل المباشر. إذا نشرت ملف exe في Releases على GitHub، يأخذ الموقع أحدثها وحده
-let FILE = 'https://drive.usercontent.google.com/download?id=1vC6ep2DAqffpApiPlzjTYT1yzQ7qmMo9&export=download&confirm=t';
-// فعّلها بعد نشر ملف exe في Releases على GitHub
-const AUTO_RELEASE = false;
+let FILE = 'https://github.com/engAH2/BakrRemote-website/releases/download/v1.6.5/BakrRemote-Setup-1.6.5-x64.exe';
+// يأخذ ملف exe من أحدث Release على GitHub. وإن لم يوجد إصدار منشور بقي رابط Drive
+const AUTO_RELEASE = true;
 const RELEASE = 'https://api.github.com/repos/engah2/BakrRemote-website/releases/latest';
 
 const PHONE = '967735962962';
@@ -17,8 +18,8 @@ const ANSWERS = [
   { id: 'thanks', k: ['شكر', 'تسلم', 'يعطيك العافيه', 'thank', 'thx'],
     ar: 'على الرحب والسعة. هل لديك سؤال آخر؟', en: 'You are welcome. Anything else?' },
   { id: 'warning', k: ['تحذير', 'فيروس', 'موقع رقميا', 'توقيع', 'smartscreen', 'smart app', 'سمارت', 'الذكي', 'يمنع', 'محظور', 'warning', 'virus', 'signed', 'blocked'],
-    ar: 'نزّل الملف من موقعنا الرسمي فقط، وأبقِ برامج الحماية مفعّلة. وإن منع ويندوز تشغيله، فراسلنا على واتساب وسنساعدك.',
-    en: 'Download the file from our official website only and keep your protection on. If Windows blocks it, message us on WhatsApp and we will help.', go: 'download.html#install', wa: true },
+    ar: 'نزّل الملف من موقعنا الرسمي. وإن لم يبدأ التثبيت فراسلنا على واتساب وسنساعدك.',
+    en: 'Download the file from our official website. If the installation does not start, message us on WhatsApp and we will help.', go: 'download.html#install', wa: true },
   { id: 'download', k: ['تحميل', 'حمل', 'تنزيل', 'نزل', 'تثبيت', 'ثبت', 'اثبت', 'احمل', 'رابط', 'نسخه', 'download', 'install', 'setup', 'get it'],
     ar: 'حمّل البرنامج من الزر التالي، ثم ثبّته على الجهازين. يحتاج إلى ويندوز 10 أو 11 بنظام 64 بت.',
     en: 'Use the button below, then install it on both computers. It needs 64-bit Windows 10 or 11.', get: true },
@@ -35,8 +36,8 @@ const ANSWERS = [
     ar: 'للوصول إلى جهازك دون شخص أمامه، افتح «الأمان» ثم «فتح إعدادات الأمان» على ذلك الجهاز، وعيّن كلمة مرور، وأضف الجهاز الذي ستتصل منه إلى الأجهزة الموثوقة. ثم استخدم «اتصال بكلمة المرور».',
     en: 'To reach your computer with nobody there, open Security > Open security settings on it, set a password and add the device you connect from as trusted. Then use "Connect with password".', go: 'help.html#own' },
   { id: 'safe', k: ['امان', 'امن', 'خصوصيه', 'تجسس', 'يتجسس', 'اختراق', 'يخترق', 'تشفير', 'مشفر', 'دون علمي', 'بدون علمي', 'احتيال', 'secur', 'safe', 'privacy', 'encrypt', 'hack', 'spy', 'scam'],
-    ar: 'لا يدخل أحد إلا بعد موافقتك، أو بكلمة مرور فعّلتها بنفسك لجهاز تثق به. الاتصال مشفّر، ويظهر شريط على الشاشة طوال الجلسة تقطع منه الاتصال. لا تقبل طلبًا من شخص لا تعرفه.',
-    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Never accept a request from somebody you don\'t know.', go: 'security.html' },
+    ar: 'لا يدخل أحد إلا بعد موافقتك، أو بكلمة مرور فعّلتها بنفسك لجهاز تثق به. الاتصال مشفّر، ويظهر شريط على الشاشة طوال الجلسة تقطع منه الاتصال. اقبل الطلبات ممن تعرفهم فقط.',
+    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Accept requests only from people you know.', go: 'security.html' },
   { id: 'files', k: ['ملف', 'نقل', 'انقل', 'ارسال ملفات', 'مجلد', 'نسخ', 'لصق', 'صور', 'file', 'transfer', 'folder', 'copy', 'paste', 'clipboard'],
     ar: 'أثناء الجلسة اضغط «الملفات»، ثم اختر الملفات أو المجلدات وأرسلها. يمكنك إيقاف النقل ومتابعته، أو النسخ في جهاز واللصق في الآخر.',
     en: 'During a session click Files, choose files or folders and send them. You can pause and resume, or copy on one computer and paste on the other.', go: 'features.html#transfer' },
@@ -46,18 +47,33 @@ const ANSWERS = [
   { id: 'system', k: ['ويندوز', 'ماك', 'لينكس', 'متطلبات', 'يعمل على', 'windows', 'mac', 'linux', 'requirement', 'tablet'],
     ar: 'البرنامج الأساسي لويندوز 10 و11 بنظام 64 بت، ومعه تطبيق للتحكم من أندرويد وآيفون. لا توجد نسخة لماك حاليًا.',
     en: 'The main program is for 64-bit Windows 10 and 11, with an app to control it from Android and iPhone. There is no Mac version at the moment.', go: 'download.html' },
-  { id: 'many', k: ['عده اجهزه', 'اكثر من جهاز', 'تبويب', 'اجهزه كثيره', 'several', 'multiple', 'many computers', 'tabs'],
+  { id: 'many', k: ['عده اجهزه', 'اكثر من جهاز', 'تبويب', 'اجهزه كثيره', 'كم جهاز', 'how many computers', 'several', 'multiple', 'many computers', 'tabs'],
     ar: 'نعم، يمكنك الاتصال بعدة أجهزة معًا، كل جهاز في نافذة مستقلة أو في تبويبات. والخطة المجانية تشمل 4 أجهزة مختلفة.',
     en: 'Yes. You can connect to several computers at once, in separate windows or in tabs. The free version covers 4 different computers.', go: 'features.html#organize' },
-  { id: 'trouble', k: ['مشكل', 'لا يعمل', 'ما يعمل', 'لايعمل', 'ما اشتغل', 'لا يتصل', 'خطا', 'شاشه سودا', 'بطي', 'يقطع', 'ينقطع', 'problem', 'error', 'not work', 'doesn\'t work', 'does not work', 'black screen', 'slow', 'fail'],
+  { id: 'trouble', w: 6, k: ['مشكل', 'لا يعمل', 'ما يعمل', 'لايعمل', 'ما اشتغل', 'لا يتصل', 'خطا', 'شاشه سودا', 'بطي', 'يقطع', 'ينقطع', 'problem', 'error', 'not work', 'doesn\'t work', 'does not work', 'black screen', 'slow', 'fail'],
     ar: 'تأكد أن الإنترنت يعمل وأن أحدث إصدار مثبّت على الجهازين. إذا استمرت المشكلة، فأرسل لنا صورة الشاشة على واتساب.',
     en: 'Check that both computers are online and have the latest version. If the problem stays, send us a screenshot on WhatsApp.', wa: true, go: 'help.html#fixes' },
-  { id: 'contact', k: ['تواصل', 'واتس', 'هاتف الشركه', 'رقمكم', 'ايميل', 'بريد', 'موظف', 'شخص حقيقي', 'اكلم', 'contact', 'whatsapp', 'email', 'human', 'phone number', 'talk to'],
+  { id: 'contact', w: 3, k: ['تواصل', 'واتس', 'هاتف الشركه', 'رقمكم', 'رقم هاتفكم', 'هاتفكم', 'ايميل', 'بريد', 'موظف', 'شخص حقيقي', 'اكلم', 'contact', 'whatsapp', 'email', 'human', 'phone number', 'talk to'],
     ar: 'يمكنك مراسلتنا على واتساب أو الاتصال بالرقم ‎+967 735 962 962‎، أو الكتابة إلى support@bakrsol.com.',
     en: 'Message us on WhatsApp, call +967 735 962 962 or write to support@bakrsol.com.', wa: true, go: 'contact.html' },
   { id: 'who', k: ['من انت', 'من انتم', 'الشركه', 'المطور', 'بكر', 'ذكاء', 'who are you', 'company', 'developer', 'bakr digital', 'robot', 'are you ai'],
     ar: 'أنا مساعد آلي بإجابات جاهزة عن BakrRemote، وهو برنامج من بكر الحلول الرقمية. لأي سؤال خاص راسلنا على واتساب.',
     en: 'I am an automatic assistant with prepared answers about BakrRemote, a program by Bakr Digital Solutions. For anything special, message us on WhatsApp.', wa: true },
+  { id: 'forgot', w: 12, k: ['نسيت', 'استعاده', 'forgot', 'reset password'],
+    ar: 'لحساب BakrRemote: اضغط «نسيت كلمة المرور؟» في نافذة الدخول. أما كلمة مرور الدخول إلى جهازك فتُعيَّن من جديد على ذلك الجهاز من «الأمان» ثم «فتح إعدادات الأمان».',
+    en: 'For your BakrRemote account, click "Forgot password?" in the sign-in window. The password for reaching your computer is set again on that computer, under Security > Open security settings.', go: 'help.html#guides', wa: true },
+  { id: 'uninstall', w: 10, k: ['ازاله', 'ازيل', 'حذف البرنامج', 'الغاء التثبيت', 'الغي البرنامج', 'احذف', 'uninstall', 'remove the program'],
+    ar: 'من إعدادات ويندوز افتح «التطبيقات»، ثم اختر BakrRemote واضغط «إلغاء التثبيت».',
+    en: 'In Windows Settings open Apps, choose BakrRemote and click Uninstall.' },
+  { id: 'update', w: 9, k: ['تحديث', 'احدث', 'update', 'upgrade'],
+    ar: 'اضغط «تحديث» حين يظهر في الصفحة الأولى، أو افتح «حول البرنامج» ثم «البحث عن تحديث».',
+    en: 'Click Update when it appears on the first page, or open About and choose Check for updates.', go: 'releases.html' },
+  { id: 'account', w: 6, k: ['حساب', 'account', 'sign up', 'register'],
+    ar: 'الحساب اختياري. فائدته أن تجد أجهزتك المحفوظة على أي جهاز تسجّل الدخول منه.',
+    en: 'An account is optional. It keeps your saved computers on every device you sign in on.', go: 'faq.html' },
+  { id: 'voice', w: 9, k: ['صوت', 'ميكروفون', 'مكالمه', 'voice', 'microphone', 'audio'],
+    ar: 'أثناء الجلسة اضغط «تحدّث»، وتبدأ المحادثة الصوتية بعد موافقة الطرف الآخر.',
+    en: 'During a session click Talk. Voice chat starts after the other person agrees.', go: 'features.html' },
   { id: 'what', k: ['ما هو', 'ماهو', 'ايش هو', 'وش هو', 'فائده', 'ميزات', 'مميزات', 'مزايا', 'what is', 'feature', 'what can'],
     ar: 'BakrRemote يتيح لك رؤية شاشة جهاز ويندوز آخر والتحكم به ونقل الملفات والمحادثة، بعد موافقة صاحبه.',
     en: 'BakrRemote lets you see and control another Windows computer, transfer files and chat, after its owner agrees.', go: 'features.html' },
@@ -407,7 +423,22 @@ async function fresh() {
   } catch { /* يبقى الموقع كما هو */ }
 }
 
-addEventListener('scroll', () => $('.head').classList.toggle('up', scrollY > 8), { passive: true });
+// زر العودة إلى أعلى الصفحة
+if ($('.fab')) {
+  const up = document.createElement('button'), ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+  up.type = 'button'; up.className = 'totop';
+  up.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : 'العودة إلى أعلى الصفحة');
+  svg.setAttribute('class', 'i'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', '0 0 24 24');
+  path.setAttribute('d', 'M12 19V5M5 12l7-7 7 7'); svg.append(path); up.append(svg);
+  up.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('.head .brand')?.focus({ preventScroll: true });
+  });
+  $('.fab').prepend(up);
+}
+const onTop = () => { $('.head').classList.toggle('up', scrollY > 8); document.body.classList.toggle('scrolled', scrollY > 300); document.body.classList.toggle('far', scrollY > 600); };
+addEventListener('scroll', onTop, { passive: true }); onTop();
 addEventListener('hashchange', openHash);
 // شريط تقدّم مضيء أعلى الصفحة
 const bar = document.body.appendChild(document.createElement('div'));
