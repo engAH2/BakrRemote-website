@@ -476,7 +476,9 @@ document.addEventListener('click', e => {
   img.alt = a.querySelector('img')?.alt || '';
   btn.type = 'button';
   btn.append(icon('x'), label);
-  box.append(btn, img);
+  let view = img;
+  if (a.classList.contains('pg')) { view = document.createElement('span'); view.className = a.className; view.append(img); }
+  box.append(btn, view);
   box.addEventListener('click', ev => { if (ev.target !== img) box.close(); });
   box.addEventListener('close', () => { box.remove(); document.body.style.overflow = ''; a.focus({ preventScroll: true }); });
   document.body.append(box);
@@ -486,3 +488,12 @@ document.addEventListener('click', e => {
 if(location.protocol==='http:'&&location.hostname==='remote.bakrsol.com')location.replace('https:'+location.href.slice(5));
 // على الخادم يظهر العنوان نظيفًا دون index.html، ومن الملفات المحلية يبقى المسار كما هو
 if(location.protocol.startsWith('http')&&location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);
+
+// يفتح القسم المطوي عند الانتقال إليه برابط
+const openTarget = () => {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  const box = el && el.closest('details');
+  if (box && !box.open) { box.open = true; el.scrollIntoView(); }
+};
+addEventListener('hashchange', openTarget);
+openTarget();
