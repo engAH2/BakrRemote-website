@@ -529,3 +529,53 @@ openTarget();
     [...a.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.textContent = text);
   });
 })();
+
+// على الجوال: تختفي الأزرار العائمة عند النزول وتعود عند الصعود
+(() => {
+  const fab = document.querySelector('.fab');
+  if (!fab) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 40;
+    if (Math.abs(y - last) < 8) return;
+    fab.classList.toggle('away', y > last && y > 300 && !end);
+    last = y;
+  }, { passive: true });
+})();
+
+// صفحة المميزات: موضوع واحد في كل مرة. يبقى المحتوى كله ظاهرًا إن لم يعمل السكربت
+(() => {
+  const nav = document.querySelector('.ftabs');
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a')], byId = id => document.getElementById(id);
+  const groups = [['control', 'new'], ['transfer'], ['security'], ['mobile'], ['uses']].map(g => g.map(byId).filter(Boolean));
+  const en = document.documentElement.lang === 'en';
+  const next = document.createElement('p');
+  next.className = 'fnext';
+  let now = -1;
+  const show = i => {
+    now = i;
+    groups.forEach((g, j) => g.forEach(el => el.hidden = i !== j));
+    links.forEach((a, j) => { a.classList.toggle('now', i === j); if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const n = (i + 1) % groups.length;
+    next.innerHTML = `<a class="btn b" href="#${groups[n][0].id}">${en ? 'Next: ' : 'التالي: '}${links[n].textContent}</a>`;
+    groups[i][groups[i].length - 1].after(next);
+  };
+  const route = scroll => {
+    const id = decodeURIComponent(location.hash.slice(1)), t = id && byId(id);
+    const i = t ? groups.findIndex(g => g.some(el => el === t || el.contains(t))) : -1;
+    show(i < 0 ? Math.max(now, 0) : i);
+    if (i < 0 || !scroll) return;
+    const panel = t.closest('[role=tabpanel]');
+    if (panel) byId(panel.getAttribute('aria-labelledby'))?.click();
+    if (t.tagName === 'DETAILS') t.open = true;
+    const to = groups[i].includes(t) || panel ? nav : t;
+    requestAnimationFrame(() => to.scrollIntoView());
+  };
+  addEventListener('hashchange', () => route(true));
+  nav.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (a && a.hash === location.hash) { e.preventDefault(); route(true); }
+  });
+  route(true);
+})();
