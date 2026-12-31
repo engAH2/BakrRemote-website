@@ -4,7 +4,7 @@
 document.documentElement.classList.add('js');
 
 // رابط التحميل المباشر. إذا نشرت ملف exe في Releases على GitHub، يأخذ الموقع أحدثها وحده
-let FILE = 'https://github.com/engAH2/BakrRemote-website/releases/download/v1.6.5/BakrRemote-Setup-1.6.5-x64.exe';
+let FILE = 'https://github.com/engAH2/BakrRemote-website/releases/download/v1.6.8/BakrRemote-Setup-1.6.8-x64.exe';
 // يأخذ ملف exe من أحدث Release على GitHub. وإن لم يوجد إصدار منشور بقي رابط Drive
 const AUTO_RELEASE = true;
 const RELEASE = 'https://api.github.com/repos/engah2/BakrRemote-website/releases/latest';
@@ -37,13 +37,13 @@ const ANSWERS = [
     en: 'To reach your computer with nobody there, open Security > Open security settings on it, set a password and add the device you connect from as trusted. Then use "Connect with password".', go: 'help.html#own' },
   { id: 'safe', k: ['امان', 'امن', 'خصوصيه', 'تجسس', 'يتجسس', 'اختراق', 'يخترق', 'تشفير', 'مشفر', 'دون علمي', 'بدون علمي', 'احتيال', 'secur', 'safe', 'privacy', 'encrypt', 'hack', 'spy', 'scam'],
     ar: 'لا يدخل أحد إلا بعد موافقتك، أو بكلمة مرور فعّلتها بنفسك لجهاز تثق به. الاتصال مشفّر، ويظهر شريط على الشاشة طوال الجلسة تقطع منه الاتصال. اقبل الطلبات ممن تعرفهم فقط.',
-    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Accept requests only from people you know.', go: 'security.html' },
+    en: 'Nobody gets in without your approval, or a password that you turned on yourself for a trusted device. The connection is encrypted, and a bar stays on the screen where you can disconnect. Accept requests only from people you know.', go: 'features.html#security' },
   { id: 'files', k: ['ملف', 'نقل', 'انقل', 'ارسال ملفات', 'مجلد', 'نسخ', 'لصق', 'صور', 'file', 'transfer', 'folder', 'copy', 'paste', 'clipboard'],
     ar: 'أثناء الجلسة اضغط «الملفات»، ثم اختر الملفات أو المجلدات وأرسلها. يمكنك إيقاف النقل ومتابعته، أو النسخ في جهاز واللصق في الآخر.',
     en: 'During a session click Files, choose files or folders and send them. You can pause and resume, or copy on one computer and paste on the other.', go: 'features.html#transfer' },
   { id: 'phone', w: 8, k: ['جوال', 'موبايل', 'اندرويد', 'ايفون', 'ايباد', 'تلفوني', 'هاتفي', 'من الهاتف', 'من التلفون', 'apk', 'android', 'iphone', 'ipad', 'ios', 'phone app', 'mobile', 'my phone', 'from a phone', 'from the phone'],
     ar: 'نعم، يمكنك التحكم بلابتوبك من أندرويد وآيفون. في الصفحة التالية التحميل وخطوات التثبيت والاتصال. ويجب أن يكون برنامج ويندوز مثبّتًا على اللابتوب.',
-    en: 'Yes, you can control your laptop from Android and iPhone. The next page has the download, setup and connection steps. The Windows program must be installed on the laptop.', go: 'mobile.html' },
+    en: 'Yes, you can control your laptop from Android and iPhone. The next page has the download, setup and connection steps. The Windows program must be installed on the laptop.', go: 'features.html#mobile' },
   { id: 'system', k: ['ويندوز', 'ماك', 'لينكس', 'متطلبات', 'يعمل على', 'windows', 'mac', 'linux', 'requirement', 'tablet'],
     ar: 'البرنامج الأساسي لويندوز 10 و11 بنظام 64 بت، ومعه تطبيق للتحكم من أندرويد وآيفون. لا توجد نسخة لماك حاليًا.',
     en: 'The main program is for 64-bit Windows 10 and 11, with an app to control it from Android and iPhone. There is no Mac version at the moment.', go: 'download.html' },
@@ -70,7 +70,7 @@ const ANSWERS = [
     en: 'Click Update when it appears on the first page, or open About and choose Check for updates.', go: 'releases.html' },
   { id: 'account', w: 6, k: ['حساب', 'account', 'sign up', 'register'],
     ar: 'الحساب اختياري. فائدته أن تجد أجهزتك المحفوظة على أي جهاز تسجّل الدخول منه.',
-    en: 'An account is optional. It keeps your saved computers on every device you sign in on.', go: 'faq.html' },
+    en: 'An account is optional. It keeps your saved computers on every device you sign in on.', go: 'help.html#questions' },
   { id: 'voice', w: 9, k: ['صوت', 'ميكروفون', 'مكالمه', 'voice', 'microphone', 'audio'],
     ar: 'أثناء الجلسة اضغط «تحدّث»، وتبدأ المحادثة الصوتية بعد موافقة الطرف الآخر.',
     en: 'During a session click Talk. Voice chat starts after the other person agrees.', go: 'features.html' },
@@ -186,7 +186,7 @@ document.addEventListener('click', e => {
     menu(false); $('.toast').hidden = false;
     // ملف ويندوز لا يعمل على الجوال، فندلّ الزائر على تطبيق الجوال
     const link = $('.toast a');
-    if (/Android|iPhone|iPad/.test(navigator.userAgent)) { link.href = link.getAttribute('href').replace('download.html#install', 'mobile.html'); link.textContent = words().phone; }
+    if (/Android|iPhone|iPad/.test(navigator.userAgent)) { link.href = link.getAttribute('href').replace('download.html#install', 'features.html#mobile'); link.textContent = words().phone; }
   }
   if (hit('[data-q]')) return reply(hit('[data-q]').dataset.q);
   if (hit('.log a:not([target])')) openChat(false);
@@ -355,15 +355,33 @@ function contact(form) {
 }
 
 // يفتح السؤال الذي يشير إليه الرابط
+// أسهم السلايدر والتمرير بالإصبع. التبويبات نفسها تديرها tabs
+function slider(el) {
+  const t = all('[role=tab]', el), rtl = document.documentElement.dir === 'rtl';
+  const go = d => t[(t.findIndex(b => b.getAttribute('aria-selected') === 'true') + d + t.length) % t.length].click();
+  all('[data-step]', el).forEach(b => b.addEventListener('click', () => go(+b.dataset.step)));
+  let x = null, y = 0, swiped = false;
+  el.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; swiped = false; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; go((dx < 0) !== rtl ? 1 : -1); }
+  });
+  el.addEventListener('click', e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+  el.addEventListener('animationend', e => { if (e.animationName === 'lid') el.classList.add('opened'); });
+}
+
 function openHash() {
   const id = decodeURIComponent(location.hash.slice(1)), d = id && document.getElementById(id);
   if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+  const panel = d && d.closest('[role=tabpanel]');
+  if (panel) { document.getElementById(panel.getAttribute('aria-labelledby'))?.click(); d.closest('section').scrollIntoView(); }
 }
 
 function start() {
   $('.burger').addEventListener('click', () => menu(!$('.head').classList.contains('open')));
   all('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
-  all('.scene').forEach(scene); all('[data-tabs]').forEach(tabs); all('[data-files]').forEach(files); all('[data-ask]').forEach(ask);
+  all('.scene').forEach(scene); all('[data-tabs]').forEach(tabs); all('[data-slider]').forEach(slider); all('[data-files]').forEach(files); all('[data-ask]').forEach(ask);
   if ($('[data-calc]')) calc($('[data-calc]'));
   if ($('#find')) help($('#find'));
   if ($('#ask')) contact($('#ask'));
@@ -385,9 +403,9 @@ function start() {
     seen.unobserve(x.target); x.target.classList.remove('wait-in'); x.target.classList.add('come', 'play');
     x.target.addEventListener('animationend', e => { if (e.target === x.target) x.target.classList.remove('come'); });
   }), { rootMargin: '0px 0px -8%' });
-  all('.xshow>*,.xstats>*>*,.gal>*,.sec>*>h2,.faq details,.top2,.tile,.shots li,.extra li,.cards4 li,.steps li,.why li,.plan,.feat>*,.case>*,.tunnel,.locks li,.rel').forEach(el => {
+  all('.xshow>*,.xstats>*>*,.gal>*,.sec>*>h2,.faq details,.top2,.tile,.shots li,.extra li,.cards4 li,.steps li,.why li,.plan,.feat>*,.case>*,.tunnel,.locks li,.rel,.slider').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return el.classList.add('play');
-    el.style.setProperty('--d', `${[...el.parentElement.children].indexOf(el) % 3 * .09}s`);
+    el.style.setProperty('--d', `${[...el.parentElement.children].indexOf(el) % (el.matches('.lap') ? 2 : 3) * (el.matches('.lap') ? .18 : .09)}s`);
     el.classList.add('wait-in'); seen.observe(el);
   });
 }
@@ -466,7 +484,7 @@ start(); latest(); fresh();
 
 // عرض الصور فوق الصفحة مع زر إغلاق. دون السكربت يفتح الرابط الصورة كالمعتاد
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href$=".webp"]');
+  const a = e.target.closest('a[href*=".webp"]');
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
   e.preventDefault();
   const box = document.createElement('dialog'), img = document.createElement('img'), btn = document.createElement('button');
@@ -497,3 +515,17 @@ const openTarget = () => {
 };
 addEventListener('hashchange', openTarget);
 openTarget();
+
+// زر التحميل الرئيسي يناسب جهاز الزائر
+(() => {
+  const ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  if (!android && !ios) return;
+  const en = document.documentElement.lang === 'en', base = en ? '../' : '';
+  document.querySelectorAll('.head [data-dl], .xhero [data-dl], .cta [data-dl]').forEach(a => {
+    a.removeAttribute('data-dl');
+    a.href = android ? base + 'downloads/BakrRemote-Android-1.0.1.apk' : 'features.html#iphone';
+    if (android) a.setAttribute('download', '');
+    const text = android ? (en ? 'Get for Android' : 'تحميل لأندرويد') : (en ? 'Open on iPhone' : 'فتح على آيفون');
+    [...a.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => n.textContent = text);
+  });
+})();
